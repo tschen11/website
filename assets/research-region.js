@@ -1,10 +1,24 @@
-// Reveal control applications only after a successful non-EU country lookup.
+// Apply regional visibility only to elements marked as part of Control applications.
 (() => {
-  const items = Array.from(document.querySelectorAll('[data-non-eu-only]'));
+  const items = Array.from(document.querySelectorAll('[data-control-applications]'));
   if (!items.length) return;
   // EU member states, not all European or Schengen countries.
   const eu = new Set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE'.split(' '));
+  // Three calendar months from November 30, 2026, in Germany.
+  const germanyOpensAt = Date.parse('2027-02-28T00:00:00+01:00');
   let generation = 0;
+  let expiryTimer;
+
+  function applyCountry(country) {
+    const remaining = germanyOpensAt - Date.now();
+    const hidden = country === 'DE' ? remaining > 0 : eu.has(country);
+    items.forEach(item => { item.hidden = hidden; });
+
+    if (country === 'DE' && hidden) {
+      // Browsers accept timer delays up to a signed 32-bit integer.
+      expiryTimer = setTimeout(() => applyCountry(country), Math.min(remaining, 2147483647));
+    }
+  }
 
   async function lookup(url, field) {
     const controller = new AbortController();
@@ -31,6 +45,7 @@
 
   async function update() {
     const current = ++generation;
+    clearTimeout(expiryTimer);
     items.forEach(item => { item.hidden = true; });
     const providers = [
       ['https://api.country.is/', 'country'],
@@ -40,7 +55,7 @@
       try {
         const country = await lookup(url, field);
         if (current !== generation) return;
-        items.forEach(item => { item.hidden = eu.has(country); });
+        applyCountry(country);
         return;
       } catch {
         // Try the independent fallback; keep the section hidden if both fail.
