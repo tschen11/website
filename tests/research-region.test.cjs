@@ -37,7 +37,7 @@ async function run(responses) {
   assert.equal(restored.item.hidden,true);
   const online=await run([Error('offline'),Error('offline'),{country:'HK'}]);
   online.events.online();await settle();assert.equal(online.item.hidden,false);
-  for(const [name, count] of [['research.html',2],['biography.html',1],['research-high-precision-control.html',1]]) {
+  for(const [name, count] of [['research.html',2],['biography.html',1],['research-control-applications.html',1]]) {
     const html=fs.readFileSync(name,'utf8');
     assert(html.includes('research-region.js?v=visibility-4'));
     assert.equal((html.match(/data-non-eu-only hidden/g)||[]).length,count);
