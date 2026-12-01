@@ -1,5 +1,6 @@
 // Loaded in the head so the subject stays hidden during the country lookup.
 (() => {
+  const euCountries = new Set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE'.split(' '));
   const opensAt = Date.parse('2027-02-28T00:00:00+01:00');
   const classes = document.documentElement.classList;
   let generation = 0;
@@ -61,7 +62,7 @@
       if (current !== generation) return;
       try {
         const country = await lookup(url, field);
-        if (current === generation && (country !== 'DE' || Date.now() >= opensAt)) reveal();
+        if (current === generation && (!euCountries.has(country) || Date.now() >= opensAt)) reveal();
         return;
       } catch {
         // Try the fallback before treating the country as unknown.
