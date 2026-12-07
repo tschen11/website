@@ -98,6 +98,21 @@ nav a[aria-current="page"] { font-weight: 700; }
 .year, .numbered-list > li::marker { color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 650; }
 .numbered-list { list-style: decimal; padding-inline-start: 2rem; }
 
+@counter-style journal-paper {
+  system: extends decimal;
+  prefix: "[J";
+  suffix: "] ";
+}
+@counter-style conference-paper {
+  system: extends decimal;
+  prefix: "[C";
+  suffix: "] ";
+}
+#journals > .numbered-list { list-style-type: journal-paper; }
+#conferences > .numbered-list { list-style-type: conference-paper; }
+#journals > .numbered-list,
+#conferences > .numbered-list { padding-inline-start: 3rem; }
+
 @media (max-width: 600px) {
   .wrap { width: calc(100% - 1.5rem); }
   .top .wrap, .page-layout { grid-template-columns: minmax(0, 1fr); }
