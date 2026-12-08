@@ -108,10 +108,24 @@ nav a[aria-current="page"] { font-weight: 700; }
   prefix: "C";
   suffix: ". ";
 }
+@counter-style publication-book {
+  system: extends decimal;
+  prefix: "B";
+  suffix: ". ";
+}
+@counter-style commercial-algorithm {
+  system: extends decimal;
+  prefix: "A";
+  suffix: ". ";
+}
+#book > .numbered-list { list-style-type: publication-book; }
+#software > .numbered-list { list-style-type: commercial-algorithm; }
 #journals > .numbered-list { list-style-type: journal-paper; }
 #conferences > .numbered-list { list-style-type: conference-paper; }
+#book > .numbered-list,
 #journals > .numbered-list,
-#conferences > .numbered-list { padding-inline-start: 3rem; }
+#conferences > .numbered-list,
+#software > .numbered-list { padding-inline-start: 3rem; }
 
 @media (max-width: 600px) {
   .wrap { width: calc(100% - 1.5rem); }
