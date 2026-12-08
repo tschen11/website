@@ -100,13 +100,13 @@ nav a[aria-current="page"] { font-weight: 700; }
 
 @counter-style journal-paper {
   system: extends decimal;
-  prefix: "[J";
-  suffix: "] ";
+  prefix: "J";
+  suffix: ". ";
 }
 @counter-style conference-paper {
   system: extends decimal;
-  prefix: "[C";
-  suffix: "] ";
+  prefix: "C";
+  suffix: ". ";
 }
 #journals > .numbered-list { list-style-type: journal-paper; }
 #conferences > .numbered-list { list-style-type: conference-paper; }
